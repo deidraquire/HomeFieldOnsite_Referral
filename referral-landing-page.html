@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeField Referral Program</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1240a8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── TOP NAV ── */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #1e293b; }
+    .badge-pill {
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero-banner {
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 100%);
+      color: white;
+      text-align: center;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .hero-banner strong { font-weight: 700; }
+
+    /* ── MAIN LAYOUT ── */
+    .page-wrap {
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 0 16px 80px;
+    }
+
+    /* ── REFERRER CARD ── */
+    .referrer-card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .referrer-top {
+      background: linear-gradient(135deg, #1a56db, #1e40af);
+      padding: 28px 28px 24px;
+      color: white;
+    }
+    .referrer-top .group-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+    .referrer-top h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .referrer-top p {
+      font-size: 14px;
+      opacity: .85;
+      line-height: 1.5;
+    }
+
+    .reward-strip {
+      background: #fffbeb;
+      border-top: 2px solid #fde68a;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #92400e;
+    }
+    .reward-strip .icon { font-size: 18px; }
+
+    /* ── FORM ── */
+    .form-body { padding: 24px 28px 28px; }
+    .form-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,86,219,.12);
+      background: white;
+    }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      background: white;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    /* ── DIVIDER ── */
+    .or-divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin: 14px 0;
+      position: relative;
+    }
+    .or-divider::before, .or-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 43%;
+      height: 1px;
+      background: var(--border);
+    }
+    .or-divider::before { left: 0; }
+    .or-divider::after { right: 0; }
+
+    /* ── SHARE ROW ── */
+    .share-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .share-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .share-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .share-btn .share-icon { font-size: 20px; }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .how-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .steps { display: flex; flex-direction: column; gap: 18px; }
+    .step { display: flex; align-items: flex-start; gap: 14px; }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .step-content p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── REWARD CATALOG PREVIEW ── */
+    .rewards-section {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .rewards-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .rewards-section .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .reward-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .reward-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(26,86,219,.12);
+    }
+    .reward-color {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .reward-name {
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+    .reward-range {
+      padding: 0 8px 6px;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ── SUCCESS STATE ── */
+    .success-state {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+      padding: 40px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .success-state.visible { display: block; }
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: #d1fae5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 16px;
+    }
+    .success-state h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--success);
+    }
+    .success-state p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── EMPLOYEE ATTRIBUTION BADGE ── */
+    .attribution-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #0369a1;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .attribution-badge strong { font-weight: 700; }
+
+    /* ── GROUP SELECTOR (DEMO) ── */
+    .demo-controls {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      color: white;
+    }
+    .demo-controls p {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .demo-controls .ctrl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .demo-controls select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      background: #334155;
+      color: white;
+      font-size: 13px;
+    }
+    .demo-controls label {
+      display: block;
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .input-row { grid-template-columns: 1fr; }
+      .reward-grid { grid-template-columns: repeat(3, 1fr); }
+      .referrer-top h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Home<span>Field</span></div>
+  <span class="badge-pill">Referral Program</span>
+</header>
+
+<!-- REWARD BANNER -->
+<div class="hero-banner">
+  🎁 Earn a <strong>$200 reward</strong> for every successful referral you send our way!
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-wrap">
+
+  <!-- DEMO CONTROLS (would be driven by URL params in real build) -->
+  <div class="demo-controls">
+    <p>🛠 Demo Controls — Simulate URL Parameters</p>
+    <div class="ctrl-row">
+      <div>
+        <label>Referrer (Contact Group)</label>
+        <select id="groupSelect" onchange="updatePage()">
+          <option value="Plumber">Plumber — Mike Torres</option>
+          <option value="Contractor">General Contractor — Sarah Webb</option>
+          <option value="Restaurant">Restaurant — City Grill</option>
+          <option value="Realtor">Realtor — James Ohle</option>
+          <option value="Employee">Employee — Parker Owen</option>
+        </select>
+      </div>
+      <div>
+        <label>Tracking Employee</label>
+        <select id="empSelect" onchange="updatePage()">
+          <option value="Parker Owen">Parker Owen</option>
+          <option value="John Smith">John Smith</option>
+          <option value="Maria Lopez">Maria Lopez</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS STATE (hidden until form submit) -->
+  <div class="success-state" id="successState">
+    <div class="success-icon">✅</div>
+    <h2>Referral Sent!</h2>
+    <p>Thanks — we'll reach out to your referral shortly.<br>
+       Once their job is completed, you'll receive your reward!<br><br>
+       <span id="successName" style="font-weight:700;color:#1a56db;"></span>
+    </p>
+  </div>
+
+  <!-- MAIN REFERRAL CARD -->
+  <div class="referrer-card" id="referralCard">
+
+    <div class="referrer-top">
+      <span class="group-tag" id="groupTag">Plumber Network</span>
+      <h2>Hi <span id="referrerName">Mike</span>,</h2>
+      <p>Who would you like to refer to <strong>HomeField HVAC &amp; Plumbing</strong>?<br>
+         You earn a reward for each job that gets completed!</p>
+    </div>
+
+    <div class="reward-strip">
+      <span class="icon">🎁</span>
+      <span>Earn $200 in rewards for every successful referral — your choice of gift card!</span>
+    </div>
+
+    <div class="form-body">
+
+      <!-- Employee attribution badge -->
+      <div class="attribution-badge">
+        📍 Tracked via <strong id="empBadge">Parker Owen</strong>'s referral link
+      </div>
+
+      <h3>Enter Referral Details</h3>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="refFirst" placeholder="First name" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="refLast" placeholder="Last name" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="refPhone" placeholder="(801) 555-0100" />
+      </div>
+
+      <div class="form-group">
+        <label>Email (optional)</label>
+        <input type="email" id="refEmail" placeholder="their@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label>What service do they need?</label>
+        <select id="refService">
+          <option value="">— Select a service —</option>
+          <option>HVAC Repair / Tune-up</option>
+          <option>Plumbing Repair</option>
+          <option>Water Heater Install</option>
+          <option>New System Install</option>
+          <option>Drain Cleaning</option>
+          <option>Emergency Service</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" onclick="submitReferral()">🚀 Send Referral</button>
+      <button class="btn-secondary" onclick="alert('Opens your personalized share link — ready to post to Facebook, text, or email!')">📎 Share My Referral Link</button>
+
+      <div class="or-divider">OR share directly</div>
+
+      <div class="share-row">
+        <div class="share-btn" onclick="alert('Share to Facebook')">
+          <span class="share-icon">📘</span> Facebook
+        </div>
+        <div class="share-btn" onclick="alert('Share via Text / SMS')">
+          <span class="share-icon">💬</span> Text
+        </div>
+        <div class="share-btn" onclick="alert('Copy link to clipboard')">
+          <span class="share-icon">🔗</span> Copy Link
+        </div>
+        <div class="share-btn" onclick="alert('Share via Email')">
+          <span class="share-icon">📧</span> Email
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /referrer-card -->
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <h3>How It Works</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Submit a Referral</h4>
+          <p>Enter your friend's or colleague's name and phone number above — takes 30 seconds.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>We Reach Out</h4>
+          <p>Our team contacts them right away and schedules a service appointment.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Job Gets Done</h4>
+          <p>Once the job is invoiced in our system, your referral is automatically confirmed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>You Get Rewarded 🎉</h4>
+          <p>Pick any gift card you want from our reward catalog — Amazon, Visa, dining, and more!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARD CATALOG PREVIEW -->
+  <div class="rewards-section">
+    <h3>Your Reward, Your Choice</h3>
+    <p class="sub">When your referral is complete, you'll pick from hundreds of gift cards:</p>
+    <div class="reward-grid">
+      <div class="reward-item">
+        <div class="reward-color" style="background:#ff9900;">🛒</div>
+        <div class="reward-name">Amazon</div>
+        <div class="reward-range">$25–$200</div>
+      </div>
+      <div class="reward-item">
+        <div class="reward-color" style="background:#1a1a1a;">💳</div>
+        <div class="reward-name">Visa Prepaid</div>
+        <div class="reward-range">Any amount</div>
+      </div>
+      <div class="reward-item">
+        <div class="reward-color" style="background:#e2231a;">🍕</div>
+        <div class="reward-name">Domino's</div>
+        <div class="reward-range">$25–$200</div>
+      </div>
+      <div class="reward-item">
+        <div class="reward-color" style="background:#006241;">☕</div>
+        <div class="reward-name">Starbucks</div>
+        <div class="reward-range">$25–$200</div>
+      </div>
+      <div class="reward-item">
+        <div class="reward-color" style="background:#cc0000;">🎯</div>
+        <div class="reward-name">Target</div>
+        <div class="reward-range">$25–$200</div>
+      </div>
+      <div class="reward-item">
+        <div class="reward-color" style="background:#0071ce;">🏬</div>
+        <div class="reward-name">Walmart</div>
+        <div class="reward-range">$25–$200</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center;">+ 100s more options across dining, entertainment, fuel, and more</p>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<footer>
+  Powered by <a href="#">HomeField Rewards</a> · <a href="#">Privacy Policy</a> · <a href="#">Opt Out</a>
+</footer>
+
+<script>
+  const groupConfig = {
+    Plumber:    { label: "Plumber Network",     name: "Mike" },
+    Contractor: { label: "Contractor Network",  name: "Sarah" },
+    Restaurant: { label: "Restaurant Partner",  name: "City Grill" },
+    Realtor:    { label: "Realtor Network",     name: "James" },
+    Employee:   { label: "Employee Referral",   name: "Parker" },
+  };
+
+  function updatePage() {
+    const group = document.getElementById('groupSelect').value;
+    const emp   = document.getElementById('empSelect').value;
+    const cfg   = groupConfig[group];
+    document.getElementById('groupTag').textContent    = cfg.label;
+    document.getElementById('referrerName').textContent = cfg.name;
+    document.getElementById('empBadge').textContent    = emp;
+  }
+
+  function submitReferral() {
+    const first   = document.getElementById('refFirst').value.trim();
+    const last    = document.getElementById('refLast').value.trim();
+    const phone   = document.getElementById('refPhone').value.trim();
+    const service = document.getElementById('refService').value;
+    const emp     = document.getElementById('empSelect').value;
+    const group   = document.getElementById('groupSelect').value;
+
+    if (!first || !phone) {
+      alert('Please enter the referral\'s first name and phone number.');
+      return;
+    }
+
+    // In a real build: POST to your API → ServiceTitan webhook → log employee + group
+    console.log('Referral submitted:', { first, last, phone, service, employee: emp, group });
+
+    // Show success
+    document.getElementById('referralCard').style.display = 'none';
+    document.getElementById('successState').classList.add('visible');
+    document.getElementById('successName').textContent =
+      `Referral for ${first} ${last} (${phone}) logged under ${emp} · ${group} group`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Simulate URL params (in real build: read window.location.search)
+  // e.g., ?emp=parker-owen&group=plumber&ref=mike-torres
+  updatePage();
+</script>
+
+</body>
+</html>
